@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History of Civil Engineering</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Configuration and Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a8a', // blue-900
+                        secondary: '#3b82f6', // blue-500
+                        accent: '#f59e0b', // amber-500
+                        dark: '#0f172a', // slate-900
+                        light: '#f8fafc', // slate-50
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Timeline vertical line */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            height: 100%;
+            width: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+        }
+        @media (min-width: 768px) {
+            .timeline-container::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Tab transition */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-secondary selection:text-white flex flex-col min-h-screen">
+
+    <!-- Header Section -->
+    <header class="bg-dark text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-hard-hat text-accent text-3xl"></i>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold tracking-tight">History of Civil Engineering</h1>
+                        <p class="text-slate-400 text-sm mt-1">From Ancient Marvels to Modern Infrastructure</p>
+                    </div>
+                </div>
+                
+                <!-- Tab Navigation Buttons -->
+                <nav class="flex space-x-2 bg-slate-800 p-1 rounded-xl">
+                    <button onclick="switchTab('overview')" id="btn-overview" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-secondary text-white shadow-md">
+                        Overview & Ancient
+                    </button>
+                    <button onclick="switchTab('modern')" id="btn-modern" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-700">
+                        Modern & Education
+                    </button>
+                    <button onclick="switchTab('philippines')" id="btn-philippines" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-700">
+                        Philippine Era
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+
+        <!-- TAB 1: Overview & Ancient Era -->
+        <section id="overview" class="tab-content active">
+            
+            <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-10 border border-slate-100">
+                <h2 class="text-2xl font-bold text-primary mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> Introduction
+                </h2>
+                <p class="text-slate-600 leading-relaxed mb-4">
+                    <strong>Civil Engineering</strong> is considered the second-oldest engineering discipline after military engineering. It deals with the design, construction, and maintenance of the physical and naturally built environment, including roads, bridges, canals, dams, airports, and sewerage systems. It takes place across both the public and private sectors.
+                </p>
+            </div>
+
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 border-b pb-2">Ancient History</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://placehold.co/600x300/e2e8f0/475569?text=Step+Pyramid+of+Djoser" alt="Step Pyramid" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-secondary uppercase tracking-wider mb-1">Circa 2550 BC | Ancient Egypt</div>
+                        <h3 class="text-xl font-bold mb-2">Imhotep & The Pyramids</h3>
+                        <p class="text-slate-600 text-sm">
+                            Imhotep, the first documented engineer, built the famous stepped pyramid for King Djoser. His greatest contribution was the discovery of the art of building with shaped stones, replacing a nomadic existence with monumental shelter.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://placehold.co/600x300/e2e8f0/475569?text=Machu+Picchu+Marvel" alt="Machu Picchu" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-secondary uppercase tracking-wider mb-1">Circa 1450 AD | Inca Empire</div>
+                        <h3 class="text-xl font-bold mb-2">Machu Picchu</h3>
+                        <p class="text-slate-600 text-sm">
+                            Considered an engineering marvel built in the Andes Mountains. Ingenious water resource engineers created a mountain top city with advanced running water, drainage systems, and stone structures that endured for over 500 years.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 md:col-span-2 flex flex-col md:flex-row">
+                    <div class="md:w-1/3 bg-slate-100 flex items-center justify-center p-6 border-r border-slate-200">
+                         <i class="fa-solid fa-landmark text-6xl text-slate-400"></i>
+                    </div>
+                    <div class="p-6 md:w-2/3">
+                        <h3 class="text-xl font-bold mb-3">Other Remarkable Historic Structures</h3>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li><i class="fa-solid fa-check text-secondary mr-2"></i><strong>Qanat Water System:</strong> Over 3000 years old and 71km long.</li>
+                            <li><i class="fa-solid fa-check text-secondary mr-2"></i><strong>The Parthenon:</strong> Built by Iktinos in Ancient Greece (447 BC).</li>
+                            <li><i class="fa-solid fa-check text-secondary mr-2"></i><strong>Appian Way & Aqueducts:</strong> Engineered by the Romans for rapid transit and fresh water.</li>
+                            <li><i class="fa-solid fa-check text-secondary mr-2"></i><strong>Great Wall of China:</strong> Ordered by Emperor Shih Huang Ti (c. 220 BC).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: Modern & Education -->
+        <section id="modern" class="tab-content">
+            
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">The Dawn of Modern Civil Engineering</h2>
+                <p class="text-slate-600 mb-8 max-w-3xl">
+                    As design and calculation replaced the "rule of thumb," expert knowledge was codified. The non-military engineer moved to the front stage, transitioning from craftsmen and stonemasons to formal engineers.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow border-t-4 border-accent">
+                        <i class="fa-solid fa-lightbulb text-3xl text-accent mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">John Smeaton</h3>
+                        <p class="text-sm text-slate-600">The first man to officially call himself a "civil engineer." He designed the Eddystone Lighthouse (1756-59) and founded the Smeatonian Society of Civil Engineers in 1771.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow border-t-4 border-primary">
+                        <i class="fa-solid fa-building-columns text-3xl text-primary mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Institution of Civil Engineers</h3>
+                        <p class="text-sm text-slate-600">Founded in London in 1818 to exchange experiences. Thomas Telford became its first president in 1820. It received a Royal Charter in 1828, formally recognizing the profession.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow border-t-4 border-secondary">
+                        <i class="fa-solid fa-graduation-cap text-3xl text-secondary mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Formal Education</h3>
+                        <p class="text-sm text-slate-600">France opened the first engineering school in 1747. The US followed with Norwich University (1819) and Rensselaer Polytechnic Institute, which awarded the first CE degree in 1835.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 rounded-2xl p-8 border border-blue-100 flex items-start gap-6">
+                <i class="fa-solid fa-quote-left text-4xl text-blue-200"></i>
+                <div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">Defining the Profession (1828 Charter)</h3>
+                    <p class="text-blue-800 italic">
+                        "Civil engineering is the application of physical and scientific principles, and its history is intricately linked to advances in understanding of physics and mathematics... it is a wide ranging profession linked to knowledge of structures, material science, geography, geology, soil, hydrology, environment, and mechanics."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: Philippine History -->
+        <section id="philippines" class="tab-content">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">History of Civil Engineering in the Philippines</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">
+                    From Spanish subjugation where Filipinos served as "Maestro de Obras" (Master Builders), to the golden age of infrastructure and the establishment of formal engineering laws.
+                </p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative timeline-container py-8">
+                
+                <!-- Timeline Item: Spanish Era -->
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-center mb-12 group">
+                    <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white shadow"></div>
+                    <div class="w-full md:w-1/2 md:pr-12 pl-16 md:pl-0 text-left md:text-right">
+                        <span class="text-primary font-bold text-sm bg-blue-100 px-3 py-1 rounded-full">1571 - 1898</span>
+                        <h3 class="text-xl font-bold mt-2">The Spanish Era</h3>
+                        <p class="text-sm text-slate-600 mt-2">
+                            Infrastructure was led by Friar Architects/Engineers and Filipino "Maestro de Obras".
+                        </p>
+                    </div>
+                    <div class="w-full md:w-1/2 md:pl-12 pl-16 md:pl-12 mt-4 md:mt-0">
+                        <div class="bg-white p-5 rounded-xl shadow-md border border-slate-100">
+                            <ul class="text-sm space-y-3">
+                                <li><strong>1571:</strong> Manila established; Fort Santiago construction begins.</li>
+                                <li><strong>1599:</strong> St. Augustine Church built (oldest stone church).</li>
+                                <li><strong>1632:</strong> Puente Grande erected across Pasig River.</li>
+                                <li><strong>1852:</strong> Puente Colgante completed (first suspension bridge in SE Asia).</li>
+                                <li><strong>1892:</strong> Manila-Dagupan railroad completed.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item: American Regime -->
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-center mb-12 group">
+                    <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-accent border-4 border-white shadow"></div>
+                    <div class="w-full md:w-1/2 md:pr-12 pl-16 md:pl-0 md:order-2 text-left">
+                        <span class="text-accent font-bold text-sm bg-amber-100 px-3 py-1 rounded-full">1898 - 1935</span>
+                        <h3 class="text-xl font-bold mt-2">American Regime</h3>
+                        <p class="text-sm text-slate-600 mt-2">
+                            "Benevolent assimilation" brought military engineers and public works focus.
+                        </p>
+                    </div>
+                    <div class="w-full md:w-1/2 md:pl-12 pr-0 md:pr-12 pl-16 mt-4 md:mt-0 md:order-1 text-left md:text-right">
+                         <div class="bg-white p-5 rounded-xl shadow-md border border-slate-100">
+                            <ul class="text-sm space-y-3 text-left">
+                                <li><strong>1905:</strong> Bureau of Public Works created.</li>
+                                <li><strong>1907:</strong> UST establishes the first Civil Engineering school (MSCE).</li>
+                                <li><strong>1909:</strong> Wawa Dam constructed for Manila's water needs.</li>
+                                <li><strong>1910:</strong> UP College of Engineering founded.</li>
+                                <li><strong>1921:</strong> Engineers and Architects Law (Act No. 2985) passed, allowing Filipinos to practice formally.</li>
+                                <li><strong>1928:</strong> Philippine Society of Civil Engineers (PSCE) formed.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item: Post War & Martial Law -->
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-center mb-12 group">
+                    <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-secondary border-4 border-white shadow"></div>
+                    <div class="w-full md:w-1/2 md:pr-12 pl-16 md:pl-0 text-left md:text-right">
+                        <span class="text-secondary font-bold text-sm bg-blue-100 px-3 py-1 rounded-full">1946 - 1986</span>
+                        <h3 class="text-xl font-bold mt-2">Post-War Rebuilding & Mega Projects</h3>
+                        <p class="text-sm text-slate-600 mt-2">
+                            Rehabilitation post-WWII and an era of massive infrastructure development.
+                        </p>
+                    </div>
+                    <div class="w-full md:w-1/2 md:pl-12 pl-16 md:pl-12 mt-4 md:mt-0">
+                        <div class="bg-white p-5 rounded-xl shadow-md border border-slate-100">
+                            <ul class="text-sm space-y-3">
+                                <li><strong>1950:</strong> Civil Engineering Law (RA 544) passed.</li>
+                                <li><strong>1956:</strong> Ambuklao Dam opened (highest in the Far East at the time).</li>
+                                <li><strong>1960s:</strong> North Luzon Expressway (NLEX) built.</li>
+                                <li><strong>1971:</strong> MWSS created.</li>
+                                <li><strong>1973:</strong> PICE (Philippine Institute of Civil Engineers) founded by merging PSCE and PACE.</li>
+                                <li><strong>1982:</strong> Magat Dam completed (Southeast Asia's first large multipurpose dam).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item: Modern Era -->
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-center mb-12 group">
+                    <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-emerald-500 border-4 border-white shadow"></div>
+                    <div class="w-full md:w-1/2 md:pr-12 pl-16 md:pl-0 md:order-2 text-left">
+                        <span class="text-emerald-600 font-bold text-sm bg-emerald-100 px-3 py-1 rounded-full">1987 - Present</span>
+                        <h3 class="text-xl font-bold mt-2">Modern Era & Regulation</h3>
+                        <p class="text-sm text-slate-600 mt-2">
+                            Restructuring government agencies and refining professional laws.
+                        </p>
+                    </div>
+                    <div class="w-full md:w-1/2 md:pl-12 pr-0 md:pr-12 pl-16 mt-4 md:mt-0 md:order-1 text-left md:text-right">
+                         <div class="bg-white p-5 rounded-xl shadow-md border border-slate-100 flex flex-col items-start md:items-end">
+                            <img src="https://placehold.co/400x150/e2e8f0/475569?text=Modern+Infrastructure" alt="San Roque Dam Placeholder" class="w-full h-24 object-cover rounded mb-4">
+                            <ul class="text-sm space-y-3 text-left">
+                                <li><strong>1987:</strong> DPWH established.</li>
+                                <li><strong>1991:</strong> First "Civil Engineering Week" declared.</li>
+                                <li><strong>1993:</strong> First fully computerized CE board exams.</li>
+                                <li><strong>2003:</strong> San Roque Dam completed. RA 9184 (Procurement Act) passed.</li>
+                                <li><strong>2004-2008:</strong> Legal clarifications between Architecture and CE scopes of practice.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-dark text-slate-400 py-8 text-center text-sm border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>&copy; 2026 Interactive History of Civil Engineering. Based on Module 1 Literature.</p>
+            <p class="mt-2 text-slate-500">Note: "Teaching and Learning Activities" section omitted as requested.</p>
+        </div>
+    </footer>
+
+    <!-- Interaction Scripts -->
+    <script>
+        // Function to handle tab switching
+        function switchTab(tabId) {
+            // Hide all contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Reset all buttons styling
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-secondary', 'text-white', 'shadow-md');
+                btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-700');
+            });
+
+            // Show active content
+            document.getElementById(tabId).classList.add('active');
+
+            // Style active button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-700');
+            activeBtn.classList.add('bg-secondary', 'text-white', 'shadow-md');
+            
+            // Smooth scroll to top of main content
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
